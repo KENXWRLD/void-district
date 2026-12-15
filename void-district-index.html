@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOID DISTRICT — Not Made For Everyone</title>
+<style>
+:root{--red:#b20d24;--bg:#090909;--panel:#151515;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f4f4;font-family:Arial,sans-serif}
+header{padding:24px 6%;border-bottom:1px solid #381018;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-size:clamp(25px,4vw,42px);font-weight:900;letter-spacing:4px;color:#fff;text-shadow:2px 2px var(--red)}
+.tag{color:#d9a0a8;font-size:11px;letter-spacing:4px;margin-top:5px}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:#ddd;text-decoration:none;font-size:13px}
+.hero{padding:72px 6%;background:radial-gradient(ellipse at 80% 40%,#4c0712 0,transparent 45%),linear-gradient(120deg,#090909,#18070a);border-bottom:1px solid #351018}
+.hero h1{font-size:clamp(38px,8vw,76px);line-height:.95;margin:0 0 16px;max-width:700px}
+.hero h1 span{color:var(--red)}.hero p{color:#bbb;max-width:500px;line-height:1.6}
+.btn{background:var(--red);color:white;border:0;padding:12px 18px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+main{padding:35px 6%}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+input,select{background:#171717;color:white;border:1px solid #444;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid #292929;padding:12px}
+.art{height:210px;background:radial-gradient(circle at 50% 45%,#3a1118,#080808 65%);display:grid;place-items:center;position:relative;overflow:hidden}
+.art:before{content:"";position:absolute;width:130px;height:130px;border:2px solid #aaa;border-radius:50%;opacity:.6;transform:rotate(45deg)}
+.art b{font-size:28px;color:#d5d5d5;text-shadow:2px 2px #a00;z-index:1;letter-spacing:2px}
+.art small{position:absolute;bottom:15px;color:#b20d24;letter-spacing:3px}
+.card h3{margin:13px 0 5px}.price{color:#e34b60;font-weight:bold}.card p{color:#aaa;font-size:13px;min-height:34px}
+.card button{width:100%;margin-top:8px;background:#8f0b1d;color:#fff;border:0;padding:11px;cursor:pointer;font-weight:bold}
+#cart{position:fixed;right:18px;bottom:18px;background:#a10d22;padding:13px 18px;border:0;color:white;font-weight:bold;cursor:pointer}
+footer{padding:30px 6%;border-top:1px solid #351018;color:#999;text-align:center;letter-spacing:3px}
+</style>
+</head>
+<body>
+<header><div><div class="logo">VOID DISTRICT</div><div class="tag">NOT MADE FOR EVERYONE.</div></div><nav><a href="#shop">SHOP</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav></header>
+<section class="hero"><h1>BUILT FROM<br><span>THE VOID.</span></h1><p>Dark streetwear. Gothic details. Everyday pieces made to stand out.</p><a class="btn" href="#shop">SHOP THE COLLECTION</a></section>
+<main id="shop"><h2>THE COLLECTION</h2><div class="tools"><input id="search" placeholder="Search products..." oninput="render()"><select id="category" onchange="render()"><option>All</option><option>Hoodies</option><option>T-Shirts</option><option>Pants</option><option>Jackets</option><option>Accessories</option></select></div><div class="grid" id="products"></div></main>
+<section id="about" style="padding:20px 6%;color:#bbb"><h2>ABOUT VOID DISTRICT</h2><p>Independent dark streetwear concept built around black, crimson, and gothic-inspired details.</p></section>
+<footer id="contact">VOID DISTRICT © 2026 — NOT MADE FOR EVERYONE.</footer>
+<button id="cart" onclick="showCart()">BAG: <span id="count">0</span></button>
+<script>
+const items=[
+["VOID Oversized Hoodie","Hoodies",29.99,"Heavy dark look with a bold chest graphic."],
+["District Skull Hoodie","Hoodies",29.99,"Gothic-inspired everyday hoodie."],
+["No Mercy Tee","T-Shirts",14.99,"Black tee with crimson statement print."],
+["Void Logo Tee","T-Shirts",14.99,"Everyday logo shirt."],
+["Shadow Cargo Pants","Pants",24.99,"Streetwear-inspired cargo fit."],
+["District Track Pants","Pants",24.99,"Clean black pants with red details."],
+["Afterdark Jacket","Jackets",34.99,"Dark outer layer with statement styling."],
+["Void Zip Jacket","Jackets",34.99,"Black zip jacket concept."],
+["District Beanie","Accessories",9.99,"Simple logo beanie."],
+["Relic Pendant","Accessories",7.99,"Gothic-inspired pendant concept."],
+["District Duffle","Accessories",24.99,"Black carry bag with red branding."],
+["Void Backpack","Accessories",27.99,"Everyday backpack concept."],
+["Shadow Gloves","Accessories",7.99,"Black accessory gloves."],
+["Chain Belt","Accessories",11.99,"Silver-tone chain accessory concept."],
+["Night Shades","Accessories",8.99,"Dark streetwear sunglasses concept."],
+["Void Cross Necklace","Accessories",12.99,"Gothic cross jewelry concept."],
+["District Curb Chain","Accessories",14.99,"Chunky chain necklace concept."],
+["Thorn Heart Pendant","Accessories",12.99,"Heart pendant with dark details."],
+["Void Wallet Chain","Accessories",13.99,"Chain accessory concept."]
+];
+let bag=[];
+function render(){let q=document.getElementById('search').value.toLowerCase(),c=document.getElementById('category').value;document.getElementById('products').innerHTML=items.filter(x=>(c==='All'||x[1]===c)&&x[0].toLowerCase().includes(q)).map((x,i)=>`<article class="card"><div class="art"><b>VD</b><small>VOID DISTRICT</small></div><h3>${x[0]}</h3><div class="price">$${x[2].toFixed(2)}</div><p>${x[3]}</p><button onclick="add('${x[0]}')">ADD TO BAG</button></article>`).join('')}
+function add(n){bag.push(n);document.getElementById('count').textContent=bag.length}
+function showCart(){alert(bag.length?`Your bag:\\n${bag.join('\\n')}\\n\\nDemo cart only — checkout is not connected yet.`:'Your bag is empty.')}
+render();
+</script>
+</body></html>
