@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100809">
+<title>VOID DISTRICT — Not Made For Everyone</title>
+<style>
+:root{--bg:#090809;--panel:#151012;--panel2:#1d1417;--red:#a50924;--red2:#e11d3d;--text:#f4eeee;--muted:#b9aeb1;--line:#38252a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#351018 0,transparent 48%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1200px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:#0b0809eF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:1000;letter-spacing:4px;font-size:22px}.brand span{color:var(--red2)}.navlinks{display:flex;gap:20px;align-items:center}.navlinks a{color:var(--muted);text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:1px}.navlinks a:hover{color:white}.cartbtn,.primary{background:var(--red);color:white;border:1px solid #d42a47;padding:12px 17px;font-weight:800;letter-spacing:.7px}.cartbtn:hover,.primary:hover{background:#c10d2d}
+.hero{padding:82px 0 66px;text-align:center;border-bottom:1px solid var(--line)}.eyebrow{color:#ff536b;letter-spacing:5px;font-size:11px;font-weight:bold}.hero h1{font-size:clamp(42px,8vw,86px);line-height:.92;letter-spacing:-3px;margin:18px 0}.hero h1 span{color:var(--red2)}.hero p{color:var(--muted);max-width:540px;margin:18px auto 26px;line-height:1.7}.hero .primary{display:inline-block;text-decoration:none}
+.section{padding:48px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.sectionhead h2{margin:0;font-size:28px;letter-spacing:1px}.sectionhead p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.controls input,.controls select,.field input,.field textarea,.field select{background:#100d0e;border:1px solid var(--line);color:white;padding:13px;border-radius:2px;outline:none;width:100%}.controls input{max-width:360px}.controls select{max-width:210px}.controls input:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--red2)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product{background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:.2s}.product:hover{transform:translateY(-3px);border-color:#8c2438}.art{height:210px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#4b1723,#170d11 65%,#0d090a)}.art:before{content:"";position:absolute;width:160px;height:160px;border:1px solid #b72a45;transform:rotate(45deg);opacity:.22}.art:after{content:"VOID DISTRICT";position:absolute;bottom:12px;font-size:9px;letter-spacing:4px;color:#b65b6c;opacity:.8}
+.mock{position:relative;z-index:1;font-size:58px;color:#eee;text-shadow:0 5px 18px #000;filter:drop-shadow(0 0 12px #a50924)}.productinfo{padding:15px}.category{font-size:10px;color:#ef526d;letter-spacing:2px;text-transform:uppercase}.product h3{font-size:15px;margin:8px 0}.price{font-weight:900;margin:0 0 13px}.product button{width:100%;background:#211317;color:white;border:1px solid #713044;padding:11px;font-weight:bold}.product button:hover{background:var(--red)}
+.empty{grid-column:1/-1;color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.info{background:var(--panel);border:1px solid var(--line);padding:20px}.info b{display:block;margin-bottom:8px}.info p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px;text-align:center;letter-spacing:1px}
+.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:30;justify-content:center;align-items:center;padding:16px}.overlay.open{display:flex}.modal{width:min(680px,100%);max-height:92vh;overflow:auto;background:#120d0f;border:1px solid #713044;padding:22px;box-shadow:0 20px 80px #000}.modalhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:15px}.modalhead h2{margin:0;letter-spacing:1px}.close{background:none;color:white;border:0;font-size:26px}.cartline{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.cartline small{display:block;color:var(--muted);margin-top:4px}.qty{display:flex;align-items:center;gap:8px}.qty button{background:#2a171d;color:white;border:1px solid #653040;width:26px;height:26px}.remove{color:#ff7b8e;background:none;border:0;font-size:12px}.total{display:flex;justify-content:space-between;font-size:18px;font-weight:bold;padding:16px 0}.field{margin:12px 0}.field label{display:block;font-size:12px;color:#e7cbd1;margin-bottom:6px;letter-spacing:.7px}.field textarea{min-height:75px;resize:vertical}.notice{background:#211419;border-left:3px solid var(--red2);padding:12px;color:#e7dadd;font-size:12px;line-height:1.6;margin:14px 0}.submit{width:100%;padding:14px}.fine{font-size:11px;color:var(--muted);line-height:1.5}.status{display:none;padding:12px;margin-top:12px;background:#142018;border:1px solid #315b3d;color:#c9f0d1}.status.show{display:block}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){.nav{height:auto;padding:14px 0;align-items:flex-start}.navlinks{gap:10px;flex-wrap:wrap;justify-content:flex-end}.navlinks a{font-size:10px}.brand{font-size:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art{height:155px}.mock{font-size:45px}.productinfo{padding:11px}.info-grid{grid-template-columns:1fr}.hero{padding:58px 0}.sectionhead{display:block}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand">VOID <span>DISTRICT</span></div>
+  <nav class="navlinks"><a href="#shop">Shop</a><a href="#pickup">Pickup</a><button class="cartbtn" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">DARK STREETWEAR • ACCESSORIES • ORIGINAL STYLE</div>
+  <h1>NOT MADE<br>FOR <span>EVERYONE.</span></h1>
+  <p>Make your own rules. Wear your own story. Explore the VOID DISTRICT collection.</p>
+  <a class="primary" href="#shop">SHOP THE COLLECTION</a>
+</div></section>
+<section class="section wrap" id="shop">
+  <div class="sectionhead"><div><h2>THE COLLECTION</h2><p>Choose your pieces and add them to your bag.</p></div></div>
+  <div class="controls"><input id="search" type="search" placeholder="Search the collection..." oninput="renderProducts()"><select id="category" onchange="renderProducts()"><option value="All">All categories</option><option>Hoodies</option><option>T-Shirts</option><option>Pants</option><option>Jackets</option><option>Accessories</option></select></div>
+  <div class="grid" id="products"></div>
+</section>
+<section class="section wrap" id="pickup">
+  <div class="sectionhead"><div><h2>ORDER & PICKUP</h2><p>Simple local ordering. Cash payment only.</p></div></div>
+  <div class="info-grid">
+    <div class="info"><b>01 / PLACE YOUR ORDER</b><p>Add items to your bag and submit the checkout form. Your order is a request until it is confirmed.</p></div>
+    <div class="info"><b>02 / CONFIRMATION</b><p>We'll review the order and contact you using the details you provide to arrange a public pickup meeting.</p></div>
+    <div class="info"><b>03 / CASH ONLY</b><p>Pay cash when you receive your order at the agreed pickup meeting. No online payments are accepted.</p></div>
+  </div>
+  <div class="notice">Pickup location is arranged privately after the order is confirmed. The website does not publish a home address or promise a specific gas station. Pickup must be approved and supervised by a parent or guardian.</div>
+</section>
+</main>
+<footer><div class="wrap">VOID DISTRICT © 2026 • NOT MADE FOR EVERYONE.</div></footer>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="modal">
+  <div class="modalhead"><h2>YOUR BAG</h2><button class="close" onclick="closeCart()" aria-label="Close">×</button></div>
+  <div id="cartItems"></div><div class="total"><span>ORDER TOTAL</span><span id="cartTotal">$0.00</span></div>
+  <form id="checkoutForm">
+    <div class="notice"><b>CASH ONLY — NO ONLINE PAYMENT.</b><br>Submit your order request. We'll contact you to confirm availability and arrange a public pickup meeting. Do not send payment before your order is confirmed.</div>
+    <div class="field"><label for="customerName">FULL NAME *</label><input id="customerName" name="customer_name" required autocomplete="name" maxlength="100"></div>
+    <div class="field"><label for="customerEmail">EMAIL *</label><input id="customerEmail" name="customer_email" type="email" required autocomplete="email" maxlength="150"></div>
+    <div class="field"><label for="customerPhone">PHONE NUMBER *</label><input id="customerPhone" name="customer_phone" type="tel" required autocomplete="tel" maxlength="30"></div>
+    <div class="field"><label for="customerNotes">ORDER NOTES (OPTIONAL)</label><textarea id="customerNotes" name="notes" maxlength="500" placeholder="Sizes, color choices, or other order notes..."></textarea></div>
+    <input type="hidden" name="order_items" id="orderItemsField">
+    <input type="hidden" name="order_total" id="orderTotalField">
+    <input type="hidden" name="payment_method" value="Cash only at confirmed pickup">
+    <input type="hidden" name="_subject" value="New VOID DISTRICT order request">
+    <button class="primary submit" type="submit" id="submitOrder">SUBMIT ORDER REQUEST</button>
+    <p class="fine">By submitting, you are requesting an order, not completing a payment. A parent/guardian-managed store contact will confirm the order and pickup arrangements.</p>
+    <div class="status" id="formStatus" role="status"></div>
+  </form>
+</div></div>
+<script>
+const products=[
+ {id:1,name:"District Shadow Hoodie",cat:"Hoodies",price:29.99,icon:"✦"},
+ {id:2,name:"Crimson Chapel Hoodie",cat:"Hoodies",price:29.99,icon:"☠"},
+ {id:3,name:"Nocturne Zip Hoodie",cat:"Hoodies",price:32.99,icon:"✧"},
+ {id:4,name:"Void Mark Tee",cat:"T-Shirts",price:14.99,icon:"✕"},
+ {id:5,name:"Afterdark Graphic Tee",cat:"T-Shirts",price:14.99,icon:"☾"},
+ {id:6,name:"District Logo Tee",cat:"T-Shirts",price:14.99,icon:"V"},
+ {id:7,name:"Shadow Cargo Pants",cat:"Pants",price:24.99,icon:"✦"},
+ {id:8,name:"Ripped Night Pants",cat:"Pants",price:24.99,icon:"☠"},
+ {id:9,name:"Crimson Track Pants",cat:"Pants",price:24.99,icon:"✕"},
+ {id:10,name:"Midnight Varsity Jacket",cat:"Jackets",price:34.99,icon:"V"},
+ {id:11,name:"District Bomber Jacket",cat:"Jackets",price:34.99,icon:"✧"},
+ {id:12,name:"Blackout Beanie",cat:"Accessories",price:9.99,icon:"◒"},
+ {id:13,name:"Relic Pendant",cat:"Accessories",price:7.99,icon:"✦"},
+ {id:14,name:"District Duffle Bag",cat:"Accessories",price:24.99,icon:"▰"},
+ {id:15,name:"Void Backpack",cat:"Accessories",price:27.99,icon:"▣"},
+ {id:16,name:"Shadow Gloves",cat:"Accessories",price:7.99,icon:"✕"},
+ {id:17,name:"Chain Belt",cat:"Accessories",price:11.99,icon:"⛓"},
+ {id:18,name:"Void Cross Necklace",cat:"Accessories",price:12.99,icon:"✝"},
+ {id:19,name:"District Curb Chain",cat:"Accessories",price:14.99,icon:"⛓"}
+];
+let cart={};
+const money=n=>"$"+n.toFixed(2);
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase(),cat=document.getElementById("category").value;
+ const list=products.filter(p=>(cat==="All"||p.cat===cat)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="art"><div class="mock">${p.icon}</div></div><div class="productinfo"><div class="category">${p.cat}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><button onclick="addToCart(${p.id})">ADD TO BAG</button></div></article>`).join(""):`<div class="empty">No products match your search.</div>`;
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];updateCart()}
+function removeItem(id){delete cart[id];updateCart()}
+function total(){return products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0)}
+function updateCart(){
+ const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("cartCount").textContent=count;
+ const entries=products.filter(p=>cart[p.id]);
+ document.getElementById("cartItems").innerHTML=entries.length?entries.map(p=>`<div class="cartline"><div><b>${p.name}</b><small>${money(p.price)} each</small><button class="remove" onclick="removeItem(${p.id})">Remove</button></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${cart[p.id]}</b><button onclick="changeQty(${p.id},1)">+</button></div><b>${money(p.price*cart[p.id])}</b></div>`).join(""):`<div class="empty">Your bag is empty. Add something from the collection.</div>`;
+ document.getElementById("cartTotal").textContent=money(total());
+ document.getElementById("orderItemsField").value=entries.map(p=>`${p.name} x ${cart[p.id]} — ${money(p.price*cart[p.id])}`).join("\n");
+ document.getElementById("orderTotalField").value=money(total());
+}
+function openCart(){document.getElementById("cartOverlay").classList.add("open");updateCart()}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("open")}
+const form=document.getElementById("checkoutForm");
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const status=document.getElementById("formStatus");
+ if(!Object.keys(cart).length){status.textContent="Your bag is empty. Add an item before submitting.";status.classList.add("show");return}
+ const endpoint="https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID";
+ if(endpoint.includes("REPLACE_WITH")){
+   status.textContent="Checkout preview is ready, but email delivery is not connected yet. A parent/guardian needs to create a form endpoint and replace REPLACE_WITH_YOUR_FORM_ID in this file before orders can be emailed.";
+   status.classList.add("show");return;
+ }
+ const btn=document.getElementById("submitOrder");btn.disabled=true;btn.textContent="SENDING...";
+ try{
+   const response=await fetch(endpoint,{method:"POST",body:new FormData(form),headers:{Accept:"application/json"}});
+   if(!response.ok)throw new Error("Order could not be sent.");
+   status.textContent="Order request submitted! Wait for confirmation before arranging pickup or paying cash.";
+   status.classList.add("show");cart={};updateCart();form.reset();
+ }catch(err){status.textContent="We couldn't send your order. Please try again later.";status.classList.add("show")}
+ finally{btn.disabled=false;btn.textContent="SUBMIT ORDER REQUEST"}
+});
+renderProducts();updateCart();
+</script>
+</body></html>
